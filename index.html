@@ -4,19 +4,102 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard</title>
+    <title>Tableau de bord</title>
     <link rel="stylesheet" href="/css/style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
         href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" type="text/css" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css" />
-    <link rel="stylesheet" type="text/css" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/bold/style.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap" rel="stylesheet">
 </head>
 
 <body>
+    <header>
+        <div class="logo-flora">
+            <img src="/assets/b0ed6c1529fac4195015713ac2506ec6.jpg" alt="logo">
+        </div>
+        <div class="nav-bar">
+            <nav>
+                <a href="#">Tableau de bord</a>
+                <a href="#">Inventaire</a>
+            </nav>
+        </div>
+        <div id="button-ajouter">
+            <button>+ Ajouter une plante</button>
+        </div>
+    </header>
+    <main>
+        <div>
+            <p>01-10-2026</p>
+            <h1>Bonjour, équipe </h1>
+            <p>Voici l’état de la pépinière aujourd’hui</p>
+        </div>
 
+        <section class="section1">
+            <div>
+                <h3>Références</h3>
+                <div>
+                    <p id="nombre-total-de-reference">128</p>
+                    <p id="nombre-de-categorie">3</p>
+                </div>
+                <p>espèces au catalogue</p>
+            </div>
+            <div>
+                <h3>Quantité totale</h3>
+                <div>
+                    <p id="quantite-total">1842</p>
+                    <p>115 en stock</p>
+                </div>
+                <p>références disponibles</p>
+            </div>
+            <div>
+                <h3>Valeur du stock</h3>
+                <div>
+                    <p id="valeur-de-stock">250000 DH</p>
+                    <p>30 critiques</p>
+                </div>
+                <p>à réapprovisionner</p>
+            </div>
+        </section>
+        <section>
+
+            <div class="select-country">
+                <select id="country">
+                    <option value="select your country" selected disabled>select your country</option>
+                </select>
+                <h3 id="temperature">28°<span><i class="ph-bold ph-sun"></i></span></h3>
+                <p id="vent">Vent 12 km/h</p>
+                <p id="pre">Précipitations 20 %</p>
+            </div>
+            <div>
+                <i class="ph-bold ph-drop"></i>
+                <p>CONSEIL D’ARROSAGE</p>
+                <p>Risque de pluie : réduire l’arrosage extérieur</p>
+            </div>
+
+        </section>
+        <section>
+            <h2>Inventaire du jour</h2>
+
+            <div>
+                <input type="search" id="rechercher-une-plante" placeholder="Rechercher une plante">
+
+                <select id="category">
+                    <option value="Toutes les catégories" selected disabled>Toutes les catégories</option>
+                </select>
+                <select id="filter-select">
+                    <option value="price-decroissant">Trier : Prix décroissant</option>
+                    <option value="name">Trier : nom A - Z</option>
+                    <option value="price-croissant">Trier : Prix croissant</option>
+                    <option value="quantity">Trier : Stock croissant</option>
+                </select>
+
+            </div>
+        </section>
+        <div id="plant-container"></div>
+
+    </main>
 
     <script type="module" src="/src/main.js"></script>
     <script src="/node_modules/axios/dist/axios.min.js"></script>
