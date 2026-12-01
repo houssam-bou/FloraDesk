@@ -51,7 +51,7 @@
                 <h3>Quantité totale</h3>
                 <div>
                     <p id="quantite-total">1842</p>
-                    <p>115 en stock</p>
+                    <p id="en-stock">70 en stock</p>
                 </div>
                 <p>références disponibles</p>
             </div>
@@ -59,7 +59,7 @@
                 <h3>Valeur du stock</h3>
                 <div>
                     <p id="valeur-de-stock">250000 DH</p>
-                    <p>30 critiques</p>
+                    <p id="critiques">17 critiques</p>
                 </div>
                 <p>à réapprovisionner</p>
             </div>
@@ -121,7 +121,15 @@
         import { FallingLeaves } from
             'https://cdn.jsdelivr.net/npm/falling-leaves/+esm';
 
-        const leaves = new FallingLeaves();
+
+        const leaves = new FallingLeaves({
+            count: 50,
+            size: [15, 35],
+            speed: [0.5, 2],
+            wind: [-1, 1],
+            opacity: 0.8,
+            shapes: ['oval', 'oak', 'ginkgo']
+        });
     </script>
     <script type="module" src="/src/main.js"></script>
     <script src="/node_modules/axios/dist/axios.min.js"></script>
