@@ -1,14 +1,22 @@
-const jsonUrl = "../data/plants.json";
+const plantsJsonUrl = "../data/plants.json";
+const citiesJsonUrl = "../data/cities.json";
 
 
-export { plants} 
+export { plants , cities}
 
 
-async function getDataFromJson() {
-    const response = await axios.get(jsonUrl);
+async function getPlantsData() {
+    const response = await axios.get(plantsJsonUrl);
     console.log(response.status);
     let data = response.data.plants;
     return data;
 }
-let plants = await getDataFromJson();
+const plants = await getPlantsData();
 
+async function getCitiesData() {
+    const response = await axios.get(citiesJsonUrl);
+    console.log(response.status);
+    let data = response.data;
+    return data;
+}
+const cities = await getCitiesData();
