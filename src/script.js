@@ -9,13 +9,19 @@ const enStock = document.getElementById("en-stock");
 const nombreDeCategorie = document.getElementById("nombre-de-categorie");
 const dateContainer = document.getElementById("date");
 const countryContainer = document.getElementById("country");
+const temperatureId = document.getElementById("temperature");
+const windSpeed = document.getElementById("wind-speed");
+const precipitation = document.getElementById("precipitation");
+const conseilDarrosage = document.getElementById("conseil-darrosage");
 const date = new Date();
 const yyyy = date.getFullYear();
 const mm = String(date.getMonth() + 1)
 const dd = String(date.getDate())
-const formatted = `${dd}-${mm}-${yyyy} ,Voici l’état de la pépinière aujourd’hui`;
+const format = `${dd}-${mm}-${yyyy} ,Voici l’état de la pépinière aujourd’hui`;
 
-export { displayDashboard, categories , displaySelectCountry, countryContainer};
+export { displayDashboard, categories , displaySelectCountry, countryContainer, temperatureId, windSpeed, precipitation
+    , conseilDarrosage
+};
 
 function displayDashboard() {
     let totalQuantiteCounter = 0;
@@ -26,7 +32,7 @@ function displayDashboard() {
         priceCounter += element.price * element.quantity;
     });
 
-    dateContainer.textContent = formatted;
+    dateContainer.textContent = format;
     totalReference.textContent = plants.length;
     quantiteTotal.textContent = totalQuantiteCounter;
     valeurDeStock.textContent = `${priceCounter} DH`;
@@ -67,8 +73,6 @@ const categories = getCategories();
 function displaySelectCountry() {
     countryContainer.innerHTML = `<option value="select your country" selected disabled>select your country</option>`;
     cities.forEach(element => {
-        // console.log(element.city);
-        // console.log(element.admin_name);
         countryContainer.innerHTML += createCitiesOptions(element);
     });
 }
