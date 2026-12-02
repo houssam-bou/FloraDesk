@@ -2,6 +2,6 @@ export {createCitiesOptions}
 
 function createCitiesOptions(element) {
     return `
-    <option value="${element.admin_name}" >${element.city}</option>
+    <option value="${element.city}" >${element.city}</option>
     `
 }
