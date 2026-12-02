@@ -15,7 +15,7 @@ const mm = String(date.getMonth() + 1)
 const dd = String(date.getDate())
 const formatted = `${dd}-${mm}-${yyyy} ,Voici l’état de la pépinière aujourd’hui`;
 
-export { displayDashboard, categories , displaySelectCountry};
+export { displayDashboard, categories , displaySelectCountry, countryContainer};
 
 function displayDashboard() {
     let totalQuantiteCounter = 0;
