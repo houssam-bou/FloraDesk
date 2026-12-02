@@ -1,4 +1,5 @@
-import { plants } from "./api.js";
+import { plants, cities } from "./api.js";
+import {createCitiesOptions} from "./ui.js";
 
 const totalReference = document.getElementById("nombre-total-de-reference");
 const quantiteTotal = document.getElementById("quantite-total");
@@ -7,13 +8,20 @@ const critiques = document.getElementById("critiques");
 const enStock = document.getElementById("en-stock");
 const nombreDeCategorie = document.getElementById("nombre-de-categorie");
 const dateContainer = document.getElementById("date");
+const countryContainer = document.getElementById("country");
+const temperatureId = document.getElementById("temperature");
+const windSpeed = document.getElementById("wind-speed");
+const precipitation = document.getElementById("precipitation");
+const conseilDarrosage = document.getElementById("conseil-darrosage");
 const date = new Date();
 const yyyy = date.getFullYear();
 const mm = String(date.getMonth() + 1)
 const dd = String(date.getDate())
-const formatted = `${dd}-${mm}-${yyyy} ,Voici l’état de la pépinière aujourd’hui`;
+const format = `${dd}-${mm}-${yyyy} ,Voici l’état de la pépinière aujourd’hui`;
 
-export { displayDashboard , categories};
+export { displayDashboard, categories , displaySelectCountry, countryContainer, temperatureId, windSpeed, precipitation
+    , conseilDarrosage
+};
 
 function displayDashboard() {
     let totalQuantiteCounter = 0;
@@ -21,10 +29,10 @@ function displayDashboard() {
 
     plants.forEach(element => {
         totalQuantiteCounter += element.quantity;
-        priceCounter += element.price;
+        priceCounter += element.price * element.quantity;
     });
 
-    dateContainer.textContent = formatted;
+    dateContainer.textContent = format;
     totalReference.textContent = plants.length;
     quantiteTotal.textContent = totalQuantiteCounter;
     valeurDeStock.textContent = `${priceCounter} DH`;
@@ -50,16 +58,21 @@ function countStock() {
     })
     return counter;
 }
-function getCategories()
-{
+function getCategories() {
     let categories = [];
 
     plants.forEach(element => {
-        if (! categories.includes(element.category))
-            {
-                categories.push(element.category);
-            }
-        });
+        if (!categories.includes(element.category)) {
+            categories.push(element.category);
+        }
+    });
     return categories;
 }
 const categories = getCategories();
+
+function displaySelectCountry() {
+    countryContainer.innerHTML = `<option value="select your country" selected disabled>select your country</option>`;
+    cities.forEach(element => {
+        countryContainer.innerHTML += createCitiesOptions(element);
+    });
+}
