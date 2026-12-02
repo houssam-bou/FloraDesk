@@ -72,10 +72,10 @@
                     <option value="select your country" selected disabled>select your country</option>
                 </select>
 
-                <h3 id="temperature">28°<span><i class="ph-bold ph-sun"></i></span></h3>
+                <h3 id="temperature">0°<span><i class="ph-bold ph-sun"></i></span></h3>
 
-                <p id="vent">Vent 12 km/h</p>
-                <p id="pre">Précipitations 20 %</p>
+                <p id="wind-speed">la vitesse du vent : 0 km/h</p>
+                <p id="precipitation">Précipitations : 0%</p>
 
             </div>
 
@@ -85,7 +85,7 @@
 
                 <p>CONSEIL D’ARROSAGE</p>
 
-                <p>Risque de pluie : réduire l’arrosage extérieur</p>
+                <p id="conseil-darrosage">Risque de pluie :</p>
 
             </div>
 
@@ -109,14 +109,15 @@
                     <option value="price-croissant">Trier : Prix croissant</option>
                     <option value="quantity">Trier : Stock croissant</option>
                 </select>
-
+                
             </div>
-
+            
         </section>
-
+        
         <div id="plant-container"></div>
     </main>
-
+    
+    <script src="/node_modules/axios/dist/axios.min.js"></script>
     <script type="module">
         import { FallingLeaves } from
             'https://cdn.jsdelivr.net/npm/falling-leaves/+esm';
@@ -132,7 +133,6 @@
         });
     </script>
     <script type="module" src="/src/main.js"></script>
-    <script src="/node_modules/axios/dist/axios.min.js"></script>
     <script src="/node_modules/sweetalert2/dist/sweetalert2.min.js"></script>
 </body>
 
