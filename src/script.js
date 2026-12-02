@@ -1,5 +1,5 @@
 import { plants, cities } from "./api.js";
-import {createCitiesOptions} from "./ui.js";
+import {createCitiesOptions, createCategoriesOptions} from "./ui.js";
 
 const totalReference = document.getElementById("nombre-total-de-reference");
 const quantiteTotal = document.getElementById("quantite-total");
@@ -13,6 +13,7 @@ const temperatureId = document.getElementById("temperature");
 const windSpeed = document.getElementById("wind-speed");
 const precipitation = document.getElementById("precipitation");
 const conseilDarrosage = document.getElementById("conseil-darrosage");
+const categorieSelect = document.getElementById("category");
 const date = new Date();
 const yyyy = date.getFullYear();
 const mm = String(date.getMonth() + 1)
@@ -20,7 +21,7 @@ const dd = String(date.getDate())
 const format = `${dd}-${mm}-${yyyy} ,Voici l’état de la pépinière aujourd’hui`;
 
 export { displayDashboard, categories , displaySelectCountry, countryContainer, temperatureId, windSpeed, precipitation
-    , conseilDarrosage
+    , conseilDarrosage, displaySelectCategories
 };
 
 function displayDashboard() {
@@ -74,5 +75,13 @@ function displaySelectCountry() {
     countryContainer.innerHTML = `<option value="select your country" selected disabled>select your country</option>`;
     cities.forEach(element => {
         countryContainer.innerHTML += createCitiesOptions(element);
+    });
+}
+function displaySelectCategories(categories){
+    categorieSelect.innerHTML = `<option value="Toutes les catégories" selected disabled>Toutes les catégories</option>`;
+    console.log( categories);
+    
+    categories.forEach(element => {
+        categorieSelect.innerHTML += createCategoriesOptions(element);
     });
 }
