@@ -14,6 +14,9 @@
         href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&display=swap"
         rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap"
+        rel="stylesheet">
 </head>
 
 <body>
@@ -25,7 +28,7 @@
         <div class="nav-bar">
             <nav>
                 <a href="#">Tableau de bord</a>
-                <a href="#">Inventaire</a>
+                <a href="#inventory-section">Inventaire</a>
             </nav>
         </div>
         <div id="button-ajouter">
@@ -33,90 +36,94 @@
         </div>
     </header>
     <main>
-        <div class="div-bonjour">
-            <h1>Bonjour, équipe </h1>
-            <p id="date">01-10-2026 ,Voici l’état de la pépinière aujourd’hui</p>
+        <div class="first-background-div">
+            <div class="div-bonjour">
+                <h1>Bonjour, équipe </h1>
+                <p id="date">01-10-2026 ,Voici l’état de la pépinière aujourd’hui</p>
+            </div>
+
+            <section class="section1-container">
+                <div class="section1-div">
+                    <h3>Références</h3>
+                    <div>
+                        <p id="nombre-total-de-reference">0</p>
+                        <p id="nombre-de-categorie">0</p>
+                    </div>
+                    <p>références disponibles</p>
+                </div>
+                <div class="section1-div">
+                    <h3>Quantité totale</h3>
+                    <div>
+                        <p id="quantite-total">0</p>
+                        <p id="en-stock">0 en stock</p>
+                    </div>
+                    <p>espèces au catalogue</p>
+                </div>
+                <div class="section1-div">
+                    <h3>Valeur du stock</h3>
+                    <div>
+                        <p id="valeur-de-stock">00 DH</p>
+                        <p id="critiques">0 critiques</p>
+                    </div>
+                    <p>à réapprovisionner</p>
+                </div>
+            </section>
+            <section class="weather-section">
+
+                <div class="select-country">
+
+                    <select id="country">
+                        <option value="select your country" selected disabled>select your country</option>
+                    </select>
+
+                    <h3 id="temperature">0°<span><i class="ph-bold ph-sun"></i></span></h3>
+
+                    <p id="wind-speed">la vitesse du vent : 0 km/h</p>
+                    <p id="precipitation">Précipitations : 0%</p>
+
+                </div>
+
+                <div class="weather-advice">
+
+                    <i class="ph-bold ph-drop"></i>
+
+                    <p>CONSEIL D’ARROSAGE</p>
+
+                    <p id="conseil-darrosage">Risque de pluie :</p>
+
+                </div>
+
+            </section>
         </div>
+        <div class="secend-background-div">
+            <section id="inventory-section">
 
-        <section class="section1-container">
-            <div class="section1-div">
-                <h3>Références</h3>
+                <h2>Inventaire du jour</h2>
+
                 <div>
-                    <p id="nombre-total-de-reference">128</p>
-                    <p id="nombre-de-categorie">3</p>
+
+                    <input type="search" id="rechercher-une-plante" placeholder="Rechercher une plante">
+
+                    <select id="category">
+                        <option value="Toutes les catégories" selected disabled>Toutes les catégories</option>
+                    </select>
+
+                    <select id="filter-select">
+                        <option value="price-decroissant">Trier : Prix décroissant</option>
+                        <option value="name">Trier : nom A - Z</option>
+                        <option value="price-croissant">Trier : Prix croissant</option>
+                        <option value="quantity">Trier : Stock croissant</option>
+                    </select>
+
                 </div>
-                <p>espèces au catalogue</p>
-            </div>
-            <div class="section1-div">
-                <h3>Quantité totale</h3>
-                <div>
-                    <p id="quantite-total">1842</p>
-                    <p id="en-stock">70 en stock</p>
-                </div>
-                <p>références disponibles</p>
-            </div>
-            <div class="section1-div">
-                <h3>Valeur du stock</h3>
-                <div>
-                    <p id="valeur-de-stock">250000 DH</p>
-                    <p id="critiques">17 critiques</p>
-                </div>
-                <p>à réapprovisionner</p>
-            </div>
-        </section>
-        <section class="weather-section">
 
-            <div class="select-country">
-
-                <select id="country">
-                    <option value="select your country" selected disabled>select your country</option>
-                </select>
-
-                <h3 id="temperature">0°<span><i class="ph-bold ph-sun"></i></span></h3>
-
-                <p id="wind-speed">la vitesse du vent : 0 km/h</p>
-                <p id="precipitation">Précipitations : 0%</p>
+            </section>
+            <div id="plant-container">
 
             </div>
-
-            <div class="weather-advice">
-
-                <i class="ph-bold ph-drop"></i>
-
-                <p>CONSEIL D’ARROSAGE</p>
-
-                <p id="conseil-darrosage">Risque de pluie :</p>
-
-            </div>
-
-        </section>
-
-        <section class="inventory-section">
-
-            <h2>Inventaire du jour</h2>
-
-            <div>
-
-                <input type="search" id="rechercher-une-plante" placeholder="Rechercher une plante">
-
-                <select id="category">
-                    <option value="Toutes les catégories" selected disabled>Toutes les catégories</option>
-                </select>
-
-                <select id="filter-select">
-                    <option value="price-decroissant">Trier : Prix décroissant</option>
-                    <option value="name">Trier : nom A - Z</option>
-                    <option value="price-croissant">Trier : Prix croissant</option>
-                    <option value="quantity">Trier : Stock croissant</option>
-                </select>
-                
-            </div>
-            
-        </section>
-        
-        <div id="plant-container"></div>
+        </div>
     </main>
-    
+
     <script src="/node_modules/axios/dist/axios.min.js"></script>
     <script type="module">
         import { FallingLeaves } from
