@@ -1,5 +1,5 @@
 import { plants, cities } from "./api.js";
-import {createCitiesOptions, createCategoriesOptions} from "./ui.js";
+import { createCitiesOptions, createCategoriesOptions, createPlantsArticle } from "./ui.js";
 
 const totalReference = document.getElementById("nombre-total-de-reference");
 const quantiteTotal = document.getElementById("quantite-total");
@@ -14,15 +14,25 @@ const windSpeed = document.getElementById("wind-speed");
 const precipitation = document.getElementById("precipitation");
 const conseilDarrosage = document.getElementById("conseil-darrosage");
 const categorieSelect = document.getElementById("category");
+const plantsContainer = document.getElementById("plant-container");
+const ajouterUnePlante = document.getElementById("ajouter-une-plante");
 const date = new Date();
 const yyyy = date.getFullYear();
 const mm = String(date.getMonth() + 1)
 const dd = String(date.getDate())
 const format = `${dd}-${mm}-${yyyy} ,Voici l’état de la pépinière aujourd’hui`;
 
-export { displayDashboard, categories , displaySelectCountry, countryContainer, temperatureId, windSpeed, precipitation
-    , conseilDarrosage, displaySelectCategories
+export {
+    displayDashboard, categories, displaySelectCountry, countryContainer, temperatureId, windSpeed, precipitation
+    , conseilDarrosage, displaySelectCategories, displayInventairePlants, init, ajouterUnePlante, sweetAlertForm
 };
+
+function init() {
+    displayDashboard();
+    displaySelectCountry();
+    displaySelectCategories(categories);
+    displayInventairePlants(plants);
+}
 
 function displayDashboard() {
     let totalQuantiteCounter = 0;
@@ -77,11 +87,72 @@ function displaySelectCountry() {
         countryContainer.innerHTML += createCitiesOptions(element);
     });
 }
-function displaySelectCategories(categories){
+function displaySelectCategories(categories) {
     categorieSelect.innerHTML = `<option value="Toutes les catégories" selected disabled>Toutes les catégories</option>`;
-    console.log( categories);
-    
+    console.log(categories);
+
     categories.forEach(element => {
         categorieSelect.innerHTML += createCategoriesOptions(element);
     });
+}
+function displayInventairePlants(plants) {
+    plantsContainer.innerHTML = "";
+    plants.forEach(element => {
+        plantsContainer.innerHTML += createPlantsArticle(element);
+    });
+}
+
+async function sweetAlertForm() {
+    const { value: formValues } = await Swal.fire({
+        title: "Ajouter nouveau plant",
+        html: `
+        <input id="name" class="swal2-input" placeholder="ajouter le nom">
+        <input id="nom-scientifique" class="swal2-input" placeholder="ajouter nom scientifique">
+        <select id="category" class="swal2-select">
+        <option value="select your category" selected disabled>choisir category</option>
+        </select>
+        <div>
+        <select id="exposition" class="swal2-select">
+            <option value="select your exposition" selected disabled>choisir</option>
+        </select>
+        <select id="arossage" class="swal2-select">
+            <option value="select arossage" selected disabled>choisir arossage</option>
+            </select>
+            </div>
+            
+        <input type="number" id="quantity-stock" class="swal2-input" placeholder="ajouter quantity">
+        <input type="number" id="prix-unitaire" class="swal2-input" placeholder="ajouter prix unitaire ">
+      <input id="url" class="swal2-input" placeholder="Enter URL link" type="url">
+    `,
+        focusConfirm: false,
+        showCancelButton: true,
+        confirmButtonText: "Ajouter",
+        cancelButtonText: "Annuler",
+
+        preConfirm: () => {
+            // Nom, Catégorie, Exposition, Quantité, Prix unitaire, URL
+            const nameValue = document.getElementById("name").value.trim();
+            const urlValue = document.getElementById("url").value.trim();
+            const nomScientifiqueValue = document.getElementById("nom-scientifique").value.trim();
+            const categoryValue = document.getElementById("category").value.trim();
+            const expositionValue = document.getElementById("exposition").value.trim();
+            const arossageValue = document.getElementById("arossage").value.trim();
+
+            if (!name || !url) {
+                Swal.showValidationMessage("Please fill in both fields");
+                return false;
+            }
+
+            if (!document.querySelector("#url")) {
+                Swal.showValidationMessage("Please enter a valid URL");
+                return false;
+            }
+
+            return { name, url };
+        }
+    });
+    console.log(formValues);
+
+    console.log(`Name:, formValues.name`);
+    console.log(`URL:, formValues.url`);
 }
