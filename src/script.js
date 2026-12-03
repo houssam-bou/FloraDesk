@@ -129,30 +129,32 @@ async function sweetAlertForm() {
         confirmButtonText: "Ajouter",
         cancelButtonText: "Annuler",
 
-        preConfirm: () => {
-            // Nom, Catégorie, Exposition, Quantité, Prix unitaire, URL
-            const nameValue = document.getElementById("name").value.trim();
-            const urlValue = document.getElementById("url").value.trim();
-            const nomScientifiqueValue = document.getElementById("nom-scientifique").value.trim();
-            const categoryValue = document.getElementById("category").value.trim();
-            const expositionValue = document.getElementById("exposition").value.trim();
-            const arossageValue = document.getElementById("arossage").value.trim();
-
-            if (!name || !url) {
-                Swal.showValidationMessage("Please fill in both fields");
-                return false;
-            }
-
-            if (!document.querySelector("#url")) {
-                Swal.showValidationMessage("Please enter a valid URL");
-                return false;
-            }
-
-            return { name, url };
-        }
+        preConfirm: verifyPlantForm
     });
-    console.log(formValues);
+    if (formValues) {
+        console.log(formValues);
+        console.log(`URL: ${formValues.urlValue}`);
 
-    console.log(`Name:, formValues.name`);
-    console.log(`URL:, formValues.url`);
+        console.log(`Name: ${formValues.nameValue}`);
+    }
+}
+function verifyPlantForm() {
+    const nameValue = document.getElementById("name").value.trim();
+    const urlValue = document.getElementById("url").value.trim();
+    const nomScientifiqueValue = document.getElementById("nom-scientifique").value.trim();
+    const categoryValue = document.getElementById("category").value;
+    const expositionValue = document.getElementById("exposition").value;
+    const arossageValue = document.getElementById("arossage").value;
+
+    if (!nameValue || !url || !nomScientifiqueValue) {
+        Swal.showValidationMessage("Please fill in both fields");
+        return false;
+    }
+
+    if (!urlValue) {
+        Swal.showValidationMessage("Please enter a valid URL");
+        return false;
+    }
+
+    return { nameValue, urlValue, nomScientifiqueValue, categoryValue, expositionValue, arossageValue };
 }
