@@ -262,9 +262,20 @@ select:focus {
 }
 
 #plant-container article {
+    display: flex;
+    flex-direction: column;
     background-color: white;
-
     border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #E5EBE7;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+article:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.09);
+    cursor: pointer;
 }
 
 img {
@@ -286,6 +297,7 @@ select {
     justify-content: flex-end;
     gap: 4px;
     cursor: pointer;
+    padding: 18px 15px;
 }
 
 #button-div button:first-child {
@@ -323,6 +335,9 @@ article>img {
 }
 
 .init-div {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
     padding: 20px;
 }
 
@@ -336,6 +351,8 @@ article>img {
 
 .article-div1 h3 {
     font-family: "Manrope", sans-serif;
+    font-weight: 700;
+    color: #263B30;
     font-size: 17px;
 }
 
@@ -348,10 +365,10 @@ article>img {
 .article-div2 {
     display: flex;
     justify-content: space-around;
-    padding: 20px 10px;
+    padding: 15px 10px;
     align-items: center;
     gap: 15px;
-
+    border-radius: 8px;
 }
 
 .article-div2 p {
@@ -359,14 +376,13 @@ article>img {
     font-family: "DM Sans", sans-serif;
     font-optical-sizing: auto;
     font-size: 12px;
-    font-style: normal;
+    font-weight: 500;
 }
 
 .article-div2 span {
     font-family: "DM Sans", sans-serif;
-    font-optical-sizing: auto;
     font-size: 12px;
-    font-style: normal;
+    font-weight: 400;
     color: #6B7A70;
 }
 
@@ -374,8 +390,43 @@ article>img {
     display: flex;
     flex-direction: row;
     justify-content: space-between;
+    align-items: center;
+    padding: 0 7px;
 }
-.article-div1 h3 {
+
+.article-div3 h3 {
     font-family: "Manrope", sans-serif;
     font-size: 17px;
+    font-weight: 700;
+    color: #2F6B4F;
+}
+
+.article-div3 p {
+    font-family: "Manrope", sans-serif;
+    font-size: 13px;
+    color: #6B7A70;
+}
+.article-div3 span {
+    font-family: "DM Sans", sans-serif;
+    font-size: 15px;
+    font-weight: 400;
+    color: #6B7A70;
+}
+
+
+.div-input-quantity {
+    padding: 0 20px;
+
+}
+
+.div-input-quantity input {
+    width: 80%;
+    height: 38px;
+    padding: 0 10px;
+    border: 1px solid #DCE5DF;
+    border-radius: 8px;
+    font-family: "DM Sans", sans-serif;
+    font-size: 14px;
+    color: #263B30;
+    outline: none;
 }
