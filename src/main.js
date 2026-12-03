@@ -1,10 +1,9 @@
 import { cities, getWeatherData , plants} from "./api.js";
-import { displayDashboard, displaySelectCountry, countryContainer, temperatureId, windSpeed, precipitation, conseilDarrosage , displaySelectCategories, categories, displayInventairePlants} from "./script.js";
-displayDashboard();
-displaySelectCountry();
-displaySelectCategories(categories);
-displayInventairePlants(plants);
+import {  countryContainer, temperatureId, windSpeed, precipitation, conseilDarrosage , categories, init,
+    ajouterUnePlante
+} from "./script.js";
 
+init();
 countryContainer.addEventListener("change", async (event) => {
     const targetCity = event.target.value;
     let latitude = 0;
@@ -30,4 +29,7 @@ countryContainer.addEventListener("change", async (event) => {
     precipitation.textContent = precipitationValue;
     (precipitationValue < 5) ?  conseilDarrosage.textContent = "Risque de pluie : arrosez normalement ": conseilDarrosage.textContent = "Risque de pluie : arrosage réduit";
     console.log(result);
-})
+});
+
+
+
