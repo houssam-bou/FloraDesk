@@ -131,14 +131,15 @@ async function sweetAlertForm() {
 
         preConfirm: verifyPlantForm
     });
-    if (formValues) {
-        console.log(formValues);
-        console.log(`URL: ${formValues.urlValue}`);
-
-        console.log(`Name: ${formValues.nameValue}`);
+    if (!formValues) {
+        return false;
     }
+    console.log(formValues);
+    console.log(`URL: ${formValues.urlValue}`);
+    console.log(`Name: ${formValues.nameValue}`);
 }
 function verifyPlantForm() {
+    const generatedId = crypto.randomUUID();
     const nameValue = document.getElementById("name").value.trim();
     const urlValue = document.getElementById("url").value.trim();
     const nomScientifiqueValue = document.getElementById("nom-scientifique").value.trim();
@@ -146,6 +147,15 @@ function verifyPlantForm() {
     const expositionValue = document.getElementById("exposition").value;
     const arossageValue = document.getElementById("arossage").value;
 
+    const result = {
+        id:generatedId,
+        name: nameValue,
+        exposition:expositionValue,
+        url: urlValue,
+        category: categoryValue,
+        watering: arossageValue,
+        scientificName: nomScientifiqueValue
+    }
     if (!nameValue || !url || !nomScientifiqueValue) {
         Swal.showValidationMessage("Please fill in both fields");
         return false;
@@ -156,5 +166,5 @@ function verifyPlantForm() {
         return false;
     }
 
-    return { nameValue, urlValue, nomScientifiqueValue, categoryValue, expositionValue, arossageValue };
+    return result;
 }
