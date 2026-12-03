@@ -1,10 +1,9 @@
-
-
-import { cities, plants, getWeatherData } from "./api.js";
-import { displayDashboard, displaySelectCountry, countryContainer, temperatureId, windSpeed, precipitation, conseilDarrosage , displaySelectCategories, categories} from "./script.js";
+import { cities, getWeatherData , plants} from "./api.js";
+import { displayDashboard, displaySelectCountry, countryContainer, temperatureId, windSpeed, precipitation, conseilDarrosage , displaySelectCategories, categories, displayInventairePlants} from "./script.js";
 displayDashboard();
 displaySelectCountry();
 displaySelectCategories(categories);
+displayInventairePlants(plants);
 
 countryContainer.addEventListener("change", async (event) => {
     const targetCity = event.target.value;
