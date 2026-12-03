@@ -1,6 +1,6 @@
 import { cities, getWeatherData , plants} from "./api.js";
 import {  countryContainer, temperatureId, windSpeed, precipitation, conseilDarrosage , categories, init,
-    ajouterUnePlante
+    ajouterUnePlante, sweetAlertForm
 } from "./script.js";
 
 init();
@@ -31,5 +31,6 @@ countryContainer.addEventListener("change", async (event) => {
     console.log(result);
 });
 
-
-
+ajouterUnePlante.addEventListener("click", (event) => {
+     sweetAlertForm();
+});
