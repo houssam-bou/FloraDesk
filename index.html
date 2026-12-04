@@ -32,7 +32,33 @@
             </nav>
         </div>
         <div id="button-ajouter">
-            <button id="ajouter-une-plante">+ Ajouter une plante</button>
+            <button id="ajouter-une-plante">Ajouter une plante</button>
+            <dialog id="myDialog" >
+
+                <form method="dialog" class="form-div">
+
+                    <input id="name-form" placeholder="ajouter le nom">
+                    <input id="nom-scientifique" placeholder="ajouter nom scientifique">
+                    <input type="number" id="quantity-stock-form" placeholder="ajouter quantity">
+
+                    <select id="category-select-form">
+                        <option value="select your category" selected disabled>select your category</option>
+                    </select>
+
+                    <select id="exposition-form">
+                        <option value="select your exposition" selected disabled>choisir</option>
+                    </select>
+
+                    <select id="arossage-form">
+                        <option value="select your country" selected disabled>choisir arossage</option>
+                    </select>
+
+                    <input type="number" id="prix-unitaire-form" placeholder="ajouter prix unitaire ">
+                    <input id="url-form" placeholder="Enter URL link" type="url">
+                    <button type="submit" value="save">Save</button>
+                    <button type="submit" value="cancel">Cancel</button>
+                </form>
+            </dialog>
         </div>
     </header>
     <main>
@@ -123,7 +149,7 @@
             </div>
         </div>
     </main>
-    
+
     <script src="/node_modules/axios/dist/axios.min.js"></script>
     <script src="/node_modules/sweetalert2/dist/sweetalert2.all.min.js"></script>
     <script type="module">
