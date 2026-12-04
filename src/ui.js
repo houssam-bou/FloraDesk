@@ -1,15 +1,16 @@
-export { createCitiesOptions, createCategoriesOptions, createPlantsArticle }
+export { createCitiesOptions, createOptions, createPlantsArticle }
 
 function createCitiesOptions(element) {
     return `
     <option value="${element.city}" >${element.city}</option>
     `
 }
-function createCategoriesOptions(element) {
+function createOptions(element) {
     return `
     <option value="${element}" >${element}</option>
     `
 }
+
 function createPlantsArticle(element) {
     return `<article>
 
