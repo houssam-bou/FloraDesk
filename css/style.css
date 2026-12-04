@@ -432,17 +432,133 @@ article>img {
     outline: none;
 }
 
-.hidden {
-    display: none;
+#myDialog {
+    background-image: url("/assets/1fced3eedb94ee0b1af56c8e1d12064f.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    width: 500px;
+    max-width: 90%;
+    max-height: 700px;
+    margin: auto;
+    padding: 30px;
+    border: none;
+    border-radius: 16px;
 }
 
-dialog {
-    /* background: ; */
-    padding: 50px;
-    width: 512px;
-    height: 800px;
-    display: flex;
-    flex-direction: column;
+#myDialog::backdrop {
+    background: rgba(0, 0, 0, 0.5);
+}
+
+#myDialog::backdrop {
+    background: rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(4px);
+}
+
+.form-div {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
     align-items: center;
-    justify-content: space-around;
+}
+
+.form-div input,
+.form-div select {
+    width: 100%;
+    min-width: 0;
+    padding: 12px 14px;
+
+    border: 1px solid #dce5df;
+    border-radius: 8px;
+
+    background: #f8faf9;
+    color: #263c32;
+
+    font-family: "Manrope", sans-serif;
+    font-size: 14px;
+
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-div input:focus,
+.form-div select:focus {
+    border-color: #326b52;
+    box-shadow: 0 0 0 3px rgba(50, 107, 82, 0.12);
+}
+
+.form-div button {
+    padding: 13px;
+    border: none;
+    border-radius: 8px;
+
+    background: #326b52;
+    color: white;
+
+    font-family: "Manrope", sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.form-div button:hover {
+    background: #24543f;
+    transform: translateY(-2px);
+}
+
+.form-div button:last-child {
+    background: #e9efeb;
+    color: #326b52;
+}
+
+.form-div button:last-child:hover {
+    background: #dce7df;
+}
+
+.dialog-header {
+    margin-bottom: 25px;
+}
+
+.dialog-header h2 {
+    font-family: "Fraunces", serif;
+    font-size: 25px;
+    margin-bottom: 8px;
+}
+
+.dialog-header p {
+    color: #7b8980;
+    font-size: 13px;
+}
+
+.dialog-actions {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.form-div h3 {
+    grid-column: 1 / -1;
+    margin: 10px 0 0;
+    font-family: "Fraunces", serif;
+    color: #326b52;
+}
+
+.form-div label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #000000;
+}
+
+@media (max-width: 500px) {
+    #myDialog {
+        padding: 20px;
+    }
+
+    .form-div {
+        grid-template-columns: 1fr;
+    }
 }
