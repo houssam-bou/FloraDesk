@@ -1,6 +1,8 @@
-import { cities, getWeatherData , plants} from "./api.js";
-import {  countryContainer, temperatureId, windSpeed, precipitation, conseilDarrosage , categories, init,
-    ajouterUnePlante, sweetAlertForm
+import { cities, getWeatherData, plants } from "./api.js";
+import {
+    countryContainer, temperatureId, windSpeed, precipitation, conseilDarrosage, categories, init,
+    ajouterUnePlante, dialogForm, verifyPlantForm,displayCategoriesForm,
+    displayInventairePlants
 } from "./script.js";
 
 init();
@@ -27,10 +29,22 @@ countryContainer.addEventListener("change", async (event) => {
     temperatureId.textContent = temperatureValue;
     windSpeed.textContent = windSpeedValue;
     precipitation.textContent = precipitationValue;
-    (precipitationValue < 5) ?  conseilDarrosage.textContent = "Risque de pluie : arrosez normalement ": conseilDarrosage.textContent = "Risque de pluie : arrosage réduit";
+    (precipitationValue <= 5) ? conseilDarrosage.textContent = "Risque de pluie : arrosez normalement " : conseilDarrosage.textContent = "Risque de pluie : arrosage réduit";
     console.log(result);
 });
 
-ajouterUnePlante.addEventListener("click", (event) => {
-     sweetAlertForm();
+ajouterUnePlante.addEventListener('click', (event) => {
+    dialogForm.showModal();
+
+    displayCategoriesForm(categories);
+});
+
+dialogForm.addEventListener('close', (event) => {
+
+    console.log('Dialog closed :', dialogForm.returnValue);
+
+    plants.push(verifyPlantForm());
+    // displayInventairePlants(plants);
+    console.log(plants);
+    console.log(verifyPlantForm());
 });
