@@ -1,11 +1,11 @@
 import { cities, getWeatherData, plants } from "./api.js";
 import {
-    countryContainer, temperatureId, windSpeed, precipitation, conseilDarrosage, categories, init,
-    ajouterUnePlante, dialogForm, verifyPlantForm,displayCategoriesForm,
-    displayInventairePlants
+    countryContainer, temperatureId, windSpeed, precipitation, conseilDarrosage, categories, initialFunctions,
+    ajouterUnePlante, dialogForm, addPlantForm, displayCategoriesForm, displayInventairePlants,
+    displayArossageForm, displayExpositionForm, arossage, exposition
 } from "./script.js";
 
-init();
+initialFunctions();
 countryContainer.addEventListener("change", async (event) => {
     const targetCity = event.target.value;
     let latitude = 0;
@@ -35,16 +35,45 @@ countryContainer.addEventListener("change", async (event) => {
 
 ajouterUnePlante.addEventListener('click', (event) => {
     dialogForm.showModal();
-
     displayCategoriesForm(categories);
+    displayArossageForm(arossage);
+    displayExpositionForm(exposition);
 });
 
-dialogForm.addEventListener('close', (event) => {
 
-    console.log('Dialog closed :', dialogForm.returnValue);
+dialogForm.addEventListener('close', async (event) => {
 
-    plants.push(verifyPlantForm());
-    // displayInventairePlants(plants);
+    dialogForm.querySelector('form').reset();
+    console.log("Return value:", dialogForm.returnValue);
+
+    if (dialogForm.returnValue === "save") {
+        await Swal.fire({
+            title: "Tu es sûr de Ajouter la plante?",
+            text: "Vous ne pourrez pas revenir en arrière !",
+            icon: "warning",
+            showCancelButton: true,
+            confirmButtonColor: "#3085d6",
+            cancelButtonColor: "#d33",
+            confirmButtonText: "Oui,"
+        }).then((result) => {
+            if (result.isConfirmed) {
+                console.log("confirmed");
+
+                Swal.fire({
+                    title: "Status",
+                    text: "vous ajoutez une nouvelle plante",
+                    icon: "success"
+                })
+                plants.unshift(addPlantForm());
+                initialFunctions();
+
+            }
+            else if (result.isDismissed) {
+                console.log("dimissed");
+                return false;
+            }
+        })
+    };
     console.log(plants);
-    console.log(verifyPlantForm());
-});
+    console.log(addPlantForm());
+})
