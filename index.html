@@ -33,31 +33,57 @@
         </div>
         <div id="button-ajouter">
             <button id="ajouter-une-plante">Ajouter une plante</button>
-            <dialog id="myDialog" >
+           
+            <dialog id="myDialog">
+
+                <div class="dialog-header">
+                    <h2>Ajouter une plante</h2>
+                    <p>Ajoutez une nouvelle plante à votre inventaire.</p>
+                </div>
 
                 <form method="dialog" class="form-div">
 
-                    <input id="name-form" placeholder="ajouter le nom">
-                    <input id="nom-scientifique" placeholder="ajouter nom scientifique">
-                    <input type="number" id="quantity-stock-form" placeholder="ajouter quantity">
+                    <h3>Informations de la plante</h3>
 
-                    <select id="category-select-form">
-                        <option value="select your category" selected disabled>select your category</option>
+                    <label for="name-form">Nom de la plante</label>
+                    <input type="text" id="name-form" placeholder="Ex: Cerisier Burlat" required>
+
+                    <label for="nom-scientifique">Nom scientifique</label>
+                    <input type="text" id="nom-scientifique" placeholder="Ex: Eriobotrya japonica">
+
+                    <label for="category-select-form">Catégorie</label>
+                    <select id="category-select-form" required>
+                        <option value="" selected disabled>Choisir...</option>
                     </select>
 
-                    <select id="exposition-form">
-                        <option value="select your exposition" selected disabled>choisir</option>
+                    <label for="exposition-form">Exposition</label>
+                    <select id="exposition-form" required>
+                        <option value="" selected disabled>Choisir...</option>
                     </select>
 
-                    <select id="arossage-form">
-                        <option value="select your country" selected disabled>choisir arossage</option>
+                    <label for="arossage-form">Arrosage</label>
+                    <select id="arossage-form" required>
+                        <option value="" selected disabled>Choisir...</option>
                     </select>
 
-                    <input type="number" id="prix-unitaire-form" placeholder="ajouter prix unitaire ">
-                    <input id="url-form" placeholder="Enter URL link" type="url">
-                    <button type="submit" value="save">Save</button>
-                    <button type="submit" value="cancel">Cancel</button>
+                    <h3>Informations du stock</h3>
+
+                    <label for="quantity-stock-form">Quantité</label>
+                    <input type="number" id="quantity-stock-form" placeholder="Ex: 25" min="0" required>
+
+                    <label for="prix-unitaire-form">Prix unitaire (DH)</label>
+                    <input type="number" id="prix-unitaire-form" placeholder="Ex: 150DH" min="0"  required>
+
+                    <label for="url-form">URL de l'image</label>
+                    <input type="url" id="url-form" placeholder="Coller le lien de l'image">
+
+                    <div class="dialog-actions">
+                        <button type="submit" value="save">Enregistrer</button>
+                        <button type="submit" value="cancel" formnovalidate>Annuler</button>
+                    </div>
+
                 </form>
+
             </dialog>
         </div>
     </header>
