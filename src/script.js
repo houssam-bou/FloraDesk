@@ -1,5 +1,5 @@
 import { plants, cities } from "./api.js";
-import { createCitiesOptions, createPlantsArticle, createOptions} from "./ui.js";
+import { createCitiesOptions, createPlantsArticle, createOptions, createDomElement } from "./ui.js";
 
 const totalReference = document.getElementById("nombre-total-de-reference");
 const quantiteTotal = document.getElementById("quantite-total");
@@ -152,40 +152,14 @@ function displayInventairePlants(plants) {
 //     console.log(`URL: ${formValues.url}`);
 //     console.log(`Name: ${formValues.name}`);
 // }
-function addPlantForm() {
+function addPlantForm(domElement) {
 
-	
-	const generatedId = crypto.randomUUID();
-	const nameValue = document.getElementById("name-form").value.trim();
-	const urlValue = document.getElementById("url-form").value.trim();
-	const nomScientifiqueValue = document.getElementById("nom-scientifique").value.trim();
-	const categoryValue = document.getElementById("category-select-form").value;
-	const expositionValue = document.getElementById("exposition-form").value;
-	const arossageValue = document.getElementById("arossage-form").value;
-	const priceValue = document.getElementById("prix-unitaire-form").value.trim();
-	const quantiteValue = document.getElementById("quantity-stock-form").value.trim();
-	const result = {
-		id: generatedId,
-		name: nameValue,
-		exposition: expositionValue,
-		price: Number(priceValue),
-		image: urlValue,
-		category: categoryValue,
-		watering: arossageValue,
-		quantity: Number(quantiteValue),
-		scientificName: nomScientifiqueValue
+	const isValid = validatePlantForm(domElement);
+	if (!isValid) {
+		return isValid;
 	}
-	// if (!nameValue || !urlValue || !nomScientifiqueValue) {
-	// 	Swal.showValidationMessage("Please fill in both fields");
-	// 	return false;
-	// }
-
-	// if (!urlValue) {
-	// 	Swal.showValidationMessage("Please enter a valid URL");
-	// 	return false;
-	// }
-
-	return result;
+	plants.unshift(domElement);
+	return true;
 }
 
 function displayCategoriesForm(categories) {
@@ -233,3 +207,30 @@ function getExposition() {
 	return exposition;
 }
 const exposition = getExposition();
+
+
+function validatePlantForm(domElement) {
+	if (!domElement.name || !domElement.scientificName || !domElement.category || !domElement.exposition || !domElement.watering || !domElement.image) {
+		return false;
+	}
+
+
+
+	if (!namePattern.test(domElement.name)) {
+		return false;
+	}
+	if (!scientificNamePattern.test(domElement.scientificName)) {
+		return false;
+	}
+	if (!urlPattern.test(domElement.image)) {
+		return false;
+	}
+	if (isNaN(domElement.price) || domElement.price <= 0) {
+		return false;
+	}
+	if (isNaN(domElement.quantity) || domElement.quantity < 0) {
+		return false;
+	}
+
+	return true;
+}
