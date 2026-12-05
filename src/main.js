@@ -4,6 +4,7 @@ import {
     ajouterUnePlante, dialogForm, addPlantForm, displayCategoriesForm, displayInventairePlants,
     displayArossageForm, displayExpositionForm, arossage, exposition
 } from "./script.js";
+import { createDomElement } from "./ui.js";
 
 initialFunctions();
 countryContainer.addEventListener("change", async (event) => {
@@ -43,11 +44,13 @@ ajouterUnePlante.addEventListener('click', (event) => {
 
 dialogForm.addEventListener('close', async (event) => {
 
-    dialogForm.querySelector('form').reset();
     console.log("Return value:", dialogForm.returnValue);
 
     if (dialogForm.returnValue === "save") {
-        await Swal.fire({
+        const domElement = createDomElement();
+        console.log(domElement);
+
+        const confirmation = await Swal.fire({
             title: "Tu es sûr de Ajouter la plante?",
             text: "Vous ne pourrez pas revenir en arrière !",
             icon: "warning",
@@ -55,25 +58,29 @@ dialogForm.addEventListener('close', async (event) => {
             confirmButtonColor: "#3085d6",
             cancelButtonColor: "#d33",
             confirmButtonText: "Oui,"
-        }).then((result) => {
-            if (result.isConfirmed) {
-                console.log("confirmed");
+        })
+        
+        if (confirmation.isConfirmed) {
+            console.log("confirmed");
 
+            const addedPlants = addPlantForm(domElement);
+            if (addedPlants == true) {
                 Swal.fire({
                     title: "Status",
                     text: "vous ajoutez une nouvelle plante",
                     icon: "success"
                 })
-                plants.unshift(addPlantForm());
                 initialFunctions();
+            } else {
+                Swal.fire({
+                    title: "Erreur",
+                    text: "Veuillez remplir tous les champs correctement.",
+                    icon: "error"
+                });
+            }
+        }
 
-            }
-            else if (result.isDismissed) {
-                console.log("dimissed");
-                return false;
-            }
-        })
-    };
+    }
+    dialogForm.querySelector('form').reset();
     console.log(plants);
-    console.log(addPlantForm());
-})
+});
