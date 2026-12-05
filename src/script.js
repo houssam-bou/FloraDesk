@@ -1,5 +1,5 @@
 import { plants, cities } from "./api.js";
-import { createCitiesOptions, createCategoriesOptions, createPlantsArticle } from "./ui.js";
+import { createCitiesOptions, createPlantsArticle, createOptions} from "./ui.js";
 
 const totalReference = document.getElementById("nombre-total-de-reference");
 const quantiteTotal = document.getElementById("quantite-total");
@@ -18,6 +18,8 @@ const plantsContainer = document.getElementById("plant-container");
 const ajouterUnePlante = document.getElementById("ajouter-une-plante");
 const dialogForm = document.getElementById("myDialog");
 const selectFormCategories = document.getElementById("category-select-form");
+const selectFormArossage = document.getElementById("arossage-form");
+const selectFormExposition = document.getElementById("exposition-form");
 const date = new Date();
 const yyyy = date.getFullYear();
 const mm = String(date.getMonth() + 1)
@@ -26,11 +28,11 @@ const format = `${dd}-${mm}-${yyyy} ,Voici l’état de la pépinière aujourd�
 
 export {
 	displayDashboard, categories, displaySelectCountry, countryContainer, temperatureId, windSpeed, precipitation
-	, conseilDarrosage, displaySelectCategories, displayInventairePlants, init, ajouterUnePlante, dialogForm,
-	verifyPlantForm, displayCategoriesForm
+	, conseilDarrosage, displaySelectCategories, displayInventairePlants, initialFunctions, ajouterUnePlante, dialogForm,
+	addPlantForm, displayCategoriesForm, displayArossageForm, displayExpositionForm, arossage, exposition
 };
 
-function init() {
+function initialFunctions() {
 	displayDashboard();
 	displaySelectCountry();
 	displaySelectCategories(categories);
@@ -92,10 +94,9 @@ function displaySelectCountry() {
 }
 function displaySelectCategories(categories) {
 	categorieSelect.innerHTML = `<option value="Toutes les catégories" selected disabled>Toutes les catégories</option>`;
-	console.log(categories);
-
+	// console.log(categories);
 	categories.forEach(element => {
-		categorieSelect.innerHTML += createCategoriesOptions(element);
+		categorieSelect.innerHTML += createOptions(element);
 	});
 }
 function displayInventairePlants(plants) {
@@ -141,7 +142,7 @@ function displayInventairePlants(plants) {
 //         confirmButtonText: "Ajouter",
 //         cancelButtonText: "Annuler",
 
-//         preConfirm: verifyPlantForm
+//         preConfirm: addPlantForm
 //     });
 
 //     if (!formValues) {
@@ -151,8 +152,9 @@ function displayInventairePlants(plants) {
 //     console.log(`URL: ${formValues.url}`);
 //     console.log(`Name: ${formValues.name}`);
 // }
-function verifyPlantForm() {
+function addPlantForm() {
 
+	
 	const generatedId = crypto.randomUUID();
 	const nameValue = document.getElementById("name-form").value.trim();
 	const urlValue = document.getElementById("url-form").value.trim();
@@ -160,39 +162,74 @@ function verifyPlantForm() {
 	const categoryValue = document.getElementById("category-select-form").value;
 	const expositionValue = document.getElementById("exposition-form").value;
 	const arossageValue = document.getElementById("arossage-form").value;
-	const priceValue = document.getElementById("prix-unitaire-form").value;
+	const priceValue = document.getElementById("prix-unitaire-form").value.trim();
 	const quantiteValue = document.getElementById("quantity-stock-form").value.trim();
-	
 	const result = {
 		id: generatedId,
 		name: nameValue,
 		exposition: expositionValue,
 		price: Number(priceValue),
-		url: urlValue,
+		image: urlValue,
 		category: categoryValue,
 		watering: arossageValue,
 		quantity: Number(quantiteValue),
 		scientificName: nomScientifiqueValue
 	}
-	if (!nameValue || !urlValue || !nomScientifiqueValue) {
-		Swal.showValidationMessage("Please fill in both fields");
-		return false;
-	}
+	// if (!nameValue || !urlValue || !nomScientifiqueValue) {
+	// 	Swal.showValidationMessage("Please fill in both fields");
+	// 	return false;
+	// }
 
-	if (!urlValue) {
-		Swal.showValidationMessage("Please enter a valid URL");
-		return false;
-	}
+	// if (!urlValue) {
+	// 	Swal.showValidationMessage("Please enter a valid URL");
+	// 	return false;
+	// }
 
 	return result;
 }
 
 function displayCategoriesForm(categories) {
-	console.log(selectFormCategories);
+	// console.log(selectFormCategories);
 	selectFormCategories.innerHTML = `<option value="Toutes les catégories" selected disabled>Toutes les catégories</option>`;
-	console.log(categories);
+	// console.log(categories);
 	categories.forEach(element => {
-		selectFormCategories.innerHTML += createCategoriesOptions(element);
+		selectFormCategories.innerHTML += createOptions(element);
 	});
 
 }
+function displayExpositionForm(exposition) {
+	selectFormExposition.innerHTML = `<option value="Toutes les catégories" selected disabled>Toutes les exposition</option>`;
+	exposition.forEach(element => {
+		selectFormExposition.innerHTML += createOptions(element);
+	});
+
+}
+function displayArossageForm(arossage) {
+	selectFormArossage.innerHTML = `<option value="Toutes les catégories" selected disabled>Toutes les arossages</option>`;
+	arossage.forEach(element => {
+		selectFormArossage.innerHTML += createOptions(element);
+	});
+
+}
+function getArossage() {
+	let arossage = [];
+
+	plants.forEach(element => {
+		if (!arossage.includes(element.watering)) {
+			arossage.push(element.watering);
+		}
+	});
+	return arossage;
+}
+const arossage = getArossage();
+function getExposition() {
+	let exposition = [];
+
+	plants.forEach(element => {
+		if (!exposition.includes(element.exposition)) {
+			exposition.push(element.exposition);
+		}
+	});
+	return exposition;
+}
+const exposition = getExposition();
