@@ -1,4 +1,4 @@
-export { createCitiesOptions, createOptions, createPlantsArticle }
+export { createCitiesOptions, createOptions, createPlantsArticle, createDomElement }
 
 function createCitiesOptions(element) {
     return `
@@ -42,4 +42,28 @@ function createPlantsArticle(element) {
             <button id="delete-button" data-id="${element.id}"><i class="ph-bold ph-trash"></i></button>
             </div>
         </article>`;
+}
+function createDomElement() {
+    const generatedId = crypto.randomUUID();
+    const nameValue = document.getElementById("name-form").value.trim();
+    const urlValue = document.getElementById("url-form").value.trim();
+    const nomScientifiqueValue = document.getElementById("nom-scientifique").value.trim();
+    const categoryValue = document.getElementById("category-select-form").value;
+    const expositionValue = document.getElementById("exposition-form").value;
+    const arossageValue = document.getElementById("arossage-form").value;
+    const priceValue = document.getElementById("prix-unitaire-form").value.trim();
+    const quantiteValue = document.getElementById("quantity-stock-form").value.trim();
+
+    const domElement = {
+        id: generatedId,
+        name: nameValue,
+        exposition: expositionValue,
+        price: Number(priceValue),
+        image: urlValue,
+        category: categoryValue,
+        watering: arossageValue,
+        quantity: Number(quantiteValue),
+        scientificName: nomScientifiqueValue
+    }
+    return  domElement;
 }
