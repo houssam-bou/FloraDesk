@@ -3,7 +3,7 @@ import {
     countryContainer, temperatureId, windSpeed, precipitation, conseilDarrosage, categories, initialFunctions,
     ajouterUnePlante, dialogForm, addPlantForm, displayCategoriesForm, displayInventairePlants,
     displayArossageForm, displayExpositionForm, arossage, exposition, deletePlant, plantsContainer,
-    getPlantById, categorieSelect
+    getPlantById, categorieSelect, searchInputPlants, filterSelect, sortPlant
 } from "./script.js";
 import { createDomElement, fillPlantForm } from "./ui.js";
 
@@ -129,3 +129,19 @@ categorieSelect.addEventListener("change", (event) => {
 
     displayInventairePlants(filteredPlants);
 });
+searchInputPlants.addEventListener("input", (event) => {
+    const searchingPlants = event.target.value;
+
+    const filteredPlants = plants.filter(plant =>
+        plant.name.toLowerCase().includes(searchingPlants)
+    )
+
+    displayInventairePlants(filteredPlants);
+})
+
+filterSelect.addEventListener("change", (event) => {
+    console.log(event.target);
+    const searchingTri = event.target.value;
+    let sortedPlants = [...plants];
+    sortPlant(searchingTri, sortedPlants)
+})
