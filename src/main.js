@@ -2,9 +2,10 @@ import { cities, getWeatherData, plants } from "./api.js";
 import {
     countryContainer, temperatureId, windSpeed, precipitation, conseilDarrosage, categories, initialFunctions,
     ajouterUnePlante, dialogForm, addPlantForm, displayCategoriesForm, displayInventairePlants,
-    displayArossageForm, displayExpositionForm, arossage, exposition, deletePlant, plantsContainer
+    displayArossageForm, displayExpositionForm, arossage, exposition, deletePlant, plantsContainer,
+    getPlantById
 } from "./script.js";
-import { createDomElement } from "./ui.js";
+import { createDomElement , fillPlantForm} from "./ui.js";
 
 
 initialFunctions();
@@ -96,4 +97,26 @@ plantsContainer.addEventListener("click", (event) => {
     const deletedBtnId = targetBtn.getAttribute("data-id");
 
     deletePlant(deletedBtnId);
+});
+plantsContainer.addEventListener("click", (event) => {
+
+    const targetModifyBtn = event.target.closest("#modifier-button");
+
+    console.log(targetModifyBtn);
+
+    if (!targetModifyBtn) {
+        return;
+    }
+
+    const id = targetModifyBtn.getAttribute("data-id");
+    const selectedPlant = getPlantById(id);
+    console.log(selectedPlant);
+
+    displayCategoriesForm(categories);
+    displayArossageForm(arossage);
+    displayExpositionForm(exposition);
+
+    fillPlantForm(selectedPlant);
+
+    dialogForm.showModal();
 });
