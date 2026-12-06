@@ -554,11 +554,152 @@ article>img {
 }
 
 @media (max-width: 500px) {
+
+    header {
+        height: auto;
+        padding: 15px 20px;
+        flex-direction: column;
+        gap: 15px;
+        align-items: flex-start;
+    }
+
+    .nav-bar {
+        width: 100%;
+    }
+
+    .nav-bar nav {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    header button {
+        width: 100%;
+    }
+
+
+    .first-background-div,
+    .secend-background-div {
+        padding: 25px 20px;
+    }
+
+    .div-bonjour h1 {
+        font-size: 26px;
+    }
+
+    .section1-container {
+        grid-template-columns: 1fr;
+        gap: 15px;
+        padding: 25px 20px;
+    }
+
+    .weather-section {
+        grid-template-columns: 1fr;
+        gap: 15px;
+        margin: 0 20px 30px;
+    }
+
+    .select-country,
+    .weather-advice {
+        padding: 20px;
+    }
+
+    .select-country h3 {
+        font-size: 25px;
+    }
+
+    #inventory-section {
+        margin: 0 20px 25px;
+    }
+
+    #inventory-section div {
+        flex-direction: column;
+    }
+
+    #rechercher-une-plante,
+    #inventory-section select {
+        width: 100%;
+    }
+
+    #plant-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        margin: 0 15px;
+    }
+
+
+    article>img {
+        height: 120px;
+    }
+
+    .init-div {
+        padding: 12px;
+        gap: 10px;
+    }
+
+    .article-div1 h3,
+    .article-div3 h3 {
+        font-size: 14px;
+    }
+
+    .article-div1 p,
+    .article-div3 p {
+        font-size: 11px;
+    }
+
+    .article-div2 {
+        padding: 10px 5px;
+        gap: 5px;
+        flex-wrap: wrap;
+    }
+
+    .article-div2 p,
+    .article-div2 span {
+        font-size: 10px;
+    }
+
+    .article-div3 {
+        flex-wrap: wrap;
+        gap: 5px;
+    }
+
+    .div-input-quantity {
+        padding: 0 12px;
+    }
+
+    #button-div {
+        padding: 12px;
+    }
+
+
     #myDialog {
+        width: calc(100% - 24px);
+        max-width: none;
+        max-height: 90vh;
+        overflow-y: auto;
         padding: 20px;
     }
 
     .form-div {
         grid-template-columns: 1fr;
     }
+
+    .dialog-actions {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .dialog-header h2 {
+        font-size: 21px;
+    }
+}
+
+@media (max-width: 350px) {
+
+    #plant-container {
+        grid-template-columns: 1fr;
+    }
+
+    .nav-bar nav {
+        gap: 10px;
+    }
+
 }
