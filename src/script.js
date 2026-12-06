@@ -31,7 +31,7 @@ export {
 	displayDashboard, categories, displaySelectCountry, countryContainer, temperatureId, windSpeed, precipitation
 	, conseilDarrosage, displaySelectCategories, displayInventairePlants, initialFunctions, ajouterUnePlante, dialogForm,
 	addPlantForm, displayCategoriesForm, displayArossageForm, displayExpositionForm, arossage, exposition, deletePlant,
-	plantsContainer
+	plantsContainer, getPlantById
 };
 
 function initialFunctions() {
@@ -251,4 +251,7 @@ function deletePlant(deletedBtnId) {
 	savePlantsToLs(plants);
 
 	initialFunctions();
+}
+function getPlantById(id) {
+	return plants.find((plant) => plant.id === id);
 }

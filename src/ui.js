@@ -1,4 +1,4 @@
-export { createCitiesOptions, createOptions, createPlantsArticle, createDomElement }
+export { createCitiesOptions, createOptions, createPlantsArticle, createDomElement , fillPlantForm}
 
 function createCitiesOptions(element) {
     return `
@@ -66,4 +66,14 @@ function createDomElement() {
         scientificName: nomScientifiqueValue
     }
     return  domElement;
+}
+function fillPlantForm(plant) {
+    document.getElementById("name-form").value = plant.name;
+    document.getElementById("nom-scientifique").value = plant.scientificName;
+    document.getElementById("category-select-form").value = plant.category;
+    document.getElementById("exposition-form").value = plant.exposition;
+    document.getElementById("arossage-form").value = plant.watering;
+    document.getElementById("prix-unitaire-form").value = plant.price;
+    document.getElementById("quantity-stock-form").value = plant.quantity;
+    document.getElementById("url-form").value = plant.image;
 }
