@@ -7,29 +7,62 @@ export { plants, cities, getWeatherData }
 
 
 async function getPlantsData() {
-    const response = await axios.get(plantsJsonUrl);
-    console.log(response.status);
-    return response.data.plants;
+    try {
+        const response = await axios.get(plantsJsonUrl);
+        console.log(response.status);
+        return response.data.plants;
+    } catch (error) {
+        console.error("Error fetching plants:", error);
+
+        Swal.fire({
+            icon: "error",
+            title: `there is an error ${error}`,
+            text: "Failed to load plants. Please try again!",
+            confirmButtonText: "OK"
+        });
+
+    }
 }
 const plants = await getPlantsData();
 
 async function getCitiesData() {
-    const response = await axios.get(citiesJsonUrl);
-    console.log(response.status);
-    return response.data;
+    try {
+        const response = await axios.get(citiesJsonUrl);
+        console.log(response.status);
+        return response.data;
+    } catch (error) {
+
+        Swal.fire({
+            icon: "error",
+            title: `there is an error ...${error}`,
+            text: "Failed to load cities. Please try again!",
+            confirmButtonText: "OK"
+        });
+    }
 }
 const cities = await getCitiesData();
 
 async function getWeatherData(latitude, longitude, temperature) {
-    const response = await axios.get(openMeteoUrl, {
-        params: {
-            latitude: latitude,
-            longitude: longitude,
-            current: temperature
-        }
-    });
+    try {
+        const response = await axios.get(openMeteoUrl, {
+            params: {
+                latitude: latitude,
+                longitude: longitude,
+                current: temperature
+            }
+        });
 
-    console.log(response.status);
+        console.log(response.status);
 
-    return response.data;
+        return response.data;
+    } catch (error) {
+
+        Swal.fire({
+            icon: "error",
+            title: `there is an error ${error}`,
+            text: "Failed to load weather data. Please try again!",
+            confirmButtonText: "OK"
+        });
+
+    }
 }
