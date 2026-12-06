@@ -25,6 +25,7 @@ FloraDesk is a simple plant nursery dashboard built with vanilla HTML, CSS, and 
 ```text
 .
 ├── index.html
+├── assets/
 ├── css/
 │   └── style.css
 ├── src/
