@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tableau de bord</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" type="text/css" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css" />
+    <link rel="stylesheet" type="text/css" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/Bold/style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <header>
+        <div class="logo-flora">
+            <i class="ph-bold ph-flower-tulip"></i>
+            <h2>FloraDesk</h2>
+        </div>
+        <div class="nav-bar">
+            <nav>
+                <a href="#">Tableau de bord</a>
+                <a href="#inventory-section">Inventaire</a>
+            </nav>
+        </div>
+        <div id="button-ajouter">
+            <button id="ajouter-une-plante">Ajouter une plante</button>
+           
+            <dialog id="myDialog">
+
+                <div class="dialog-header">
+                    <h2>Ajouter une plante</h2>
+                    <p>Ajoutez une nouvelle plante à votre inventaire.</p>
+                </div>
+
+                <form method="dialog" class="form-div">
+
+                    <h3>Informations de la plante</h3>
+
+                    <label for="name-form">Nom de la plante</label>
+                    <input type="text" id="name-form" placeholder="Ex: Cerisier Burlat" >
+
+                    <label for="nom-scientifique">Nom scientifique</label>
+                    <input type="text" id="nom-scientifique" placeholder="Ex: Eriobotrya japonica">
+
+                    <label for="category-select-form">Catégorie</label>
+                    <select id="category-select-form" >
+                        <option value="" selected disabled>Choisir...</option>
+                    </select>
+
+                    <label for="exposition-form">Exposition</label>
+                    <select id="exposition-form" >
+                        <option value="" selected disabled>Choisir...</option>
+                    </select>
+
+                    <label for="arossage-form">Arrosage</label>
+                    <select id="arossage-form" >
+                        <option value="" selected disabled>Choisir...</option>
+                    </select>
+
+                    <h3>Informations du stock</h3>
+
+                    <label for="quantity-stock-form">Quantité</label>
+                    <input type="number" id="quantity-stock-form" placeholder="Ex: 25" min="0" >
+
+                    <label for="prix-unitaire-form">Prix unitaire (DH)</label>
+                    <input type="number" id="prix-unitaire-form" placeholder="Ex: 150DH" min="0"  >
+
+                    <label for="url-form">URL de l'image</label>
+                    <input type="url" id="url-form" placeholder="Coller le lien de l'image">
+
+                    <div class="dialog-actions">
+                        <button type="submit" value="save">Enregistrer</button>
+                        <button type="submit" value="cancel" formnovalidate>Annuler</button>
+                    </div>
+
+                </form>
+
+            </dialog>
+        </div>
+    </header>
+    <main>
+        <div class="first-background-div">
+            <div class="div-bonjour">
+                <h1>Bonjour, équipe </h1>
+                <p id="date">01-10-2026 ,Voici l’état de la pépinière aujourd’hui</p>
+            </div>
+
+            <section class="section1-container">
+                <div class="section1-div">
+                    <h3>Références</h3>
+                    <div>
+                        <p id="nombre-total-de-reference">0</p>
+                        <p id="nombre-de-categorie">0</p>
+                    </div>
+                    <p>références disponibles</p>
+                </div>
+                <div class="section1-div">
+                    <h3>Quantité totale</h3>
+                    <div>
+                        <p id="quantite-total">0</p>
+                        <p id="en-stock">0 en stock</p>
+                    </div>
+                    <p>espèces au catalogue</p>
+                </div>
+                <div class="section1-div">
+                    <h3>Valeur du stock</h3>
+                    <div>
+                        <p id="valeur-de-stock">00 DH</p>
+                        <p id="critiques">0 critiques</p>
+                    </div>
+                    <p>à réapprovisionner</p>
+                </div>
+            </section>
+            <section class="weather-section">
+
+                <div class="select-country">
+
+                    <select id="country">
+                        <option value="select your country" selected disabled>select your country</option>
+                    </select>
+
+                    <h3 id="temperature">0°<span><i class="ph-bold ph-sun"></i></span></h3>
+
+                    <p id="wind-speed">la vitesse du vent : 0 km/h</p>
+                    <p id="precipitation">Précipitations : 0%</p>
+
+                </div>
+
+                <div class="weather-advice">
+
+                    <i class="ph-bold ph-drop"></i>
+
+                    <p>CONSEIL D’ARROSAGE</p>
+
+                    <p id="conseil-darrosage">Risque de pluie :</p>
+
+                </div>
+
+            </section>
+        </div>
+        <div class="secend-background-div">
+            <section id="inventory-section">
+
+                <h2>Inventaire du jour</h2>
+
+                <div>
+
+                    <input type="search" id="rechercher-une-plante" placeholder="Rechercher une plante">
+
+                    <select id="category">
+                        <option value="Toutes les catégories" selected disabled>Toutes les catégories</option>
+                    </select>
+
+                    <select id="filter-select">
+                        <option value="price-decroissant">Trier : Prix décroissant</option>
+                        <option value="name">Trier : nom A - Z</option>
+                        <option value="price-croissant">Trier : Prix croissant</option>
+                        <option value="quantity">Trier : Stock croissant</option>
+                    </select>
+
+                </div>
+
+            </section>
+            <div id="plant-container">
+
+            </div>
+        </div>
+    </main>
+
+    <script src="/node_modules/axios/dist/axios.min.js"></script>
+    <script src="/node_modules/sweetalert2/dist/sweetalert2.all.min.js"></script>
+    <script type="module">
+        import { FallingLeaves } from
+            'https://cdn.jsdelivr.net/npm/falling-leaves/+esm';
+
+
+        const leaves = new FallingLeaves({
+            count: 50,
+            size: [15, 35],
+            speed: [0.5, 2],
+            wind: [-1, 1],
+            opacity: 0.8,
+            shapes: ['oval', 'oak', 'ginkgo']
+        });
+    </script>
+    <script type="module" src="/src/main.js"></script>
+</body>
+
+</html>
