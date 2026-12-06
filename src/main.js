@@ -2,7 +2,7 @@ import { cities, getWeatherData, plants } from "./api.js";
 import {
     countryContainer, temperatureId, windSpeed, precipitation, conseilDarrosage, categories, initialFunctions,
     ajouterUnePlante, dialogForm, addPlantForm, displayCategoriesForm, displayInventairePlants,
-    displayArossageForm, displayExpositionForm, arossage, exposition
+    displayArossageForm, displayExpositionForm, arossage, exposition, deletePlant, plantsContainer
 } from "./script.js";
 import { createDomElement } from "./ui.js";
 
@@ -60,7 +60,7 @@ dialogForm.addEventListener('close', async (event) => {
             cancelButtonColor: "#d33",
             confirmButtonText: "Oui,"
         })
-        
+
         if (confirmation.isConfirmed) {
             console.log("confirmed");
 
@@ -71,7 +71,7 @@ dialogForm.addEventListener('close', async (event) => {
                     text: "vous ajoutez une nouvelle plante",
                     icon: "success"
                 })
-                
+
                 initialFunctions();
             } else {
                 Swal.fire({
@@ -85,4 +85,15 @@ dialogForm.addEventListener('close', async (event) => {
     }
     dialogForm.querySelector('form').reset();
     console.log(plants);
+});
+plantsContainer.addEventListener("click", (event) => {
+    const targetBtn = event.target.closest("#delete-button");
+    console.log(targetBtn);
+
+    if (!targetBtn) {
+        return;
+    }
+    const deletedBtnId = targetBtn.getAttribute("data-id");
+
+    deletePlant(deletedBtnId);
 });
