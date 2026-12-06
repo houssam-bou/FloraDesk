@@ -6,6 +6,7 @@ import {
 } from "./script.js";
 import { createDomElement } from "./ui.js";
 
+
 initialFunctions();
 countryContainer.addEventListener("change", async (event) => {
     const targetCity = event.target.value;
@@ -70,6 +71,7 @@ dialogForm.addEventListener('close', async (event) => {
                     text: "vous ajoutez une nouvelle plante",
                     icon: "success"
                 })
+                
                 initialFunctions();
             } else {
                 Swal.fire({

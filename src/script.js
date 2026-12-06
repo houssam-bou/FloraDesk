@@ -1,5 +1,6 @@
 import { plants, cities } from "./api.js";
 import { createCitiesOptions, createPlantsArticle, createOptions, createDomElement } from "./ui.js";
+import { getPlantsFromLs, savePlantsToLs } from "./storage.js";
 
 const totalReference = document.getElementById("nombre-total-de-reference");
 const quantiteTotal = document.getElementById("quantite-total");
@@ -33,6 +34,9 @@ export {
 };
 
 function initialFunctions() {
+	const savedPlants = getPlantsFromLs();
+	plants.splice(0, plants.length, ...savedPlants);
+
 	displayDashboard();
 	displaySelectCountry();
 	displaySelectCategories(categories);
@@ -159,6 +163,7 @@ function addPlantForm(domElement) {
 		return isValid;
 	}
 	plants.unshift(domElement);
+	savePlantsToLs(plants)
 	return true;
 }
 
@@ -213,7 +218,9 @@ function validatePlantForm(domElement) {
 	if (!domElement.name || !domElement.scientificName || !domElement.category || !domElement.exposition || !domElement.watering || !domElement.image) {
 		return false;
 	}
-
+	const namePattern = /^[A-Za-zÀ-ÿ\s'-]{2,50}$/;
+	const scientificNamePattern = /^[A-Za-zÀ-ÿ\s.-]{2,100}$/;
+	const urlPattern = /^https?:\/\/.+/;
 
 
 	if (!namePattern.test(domElement.name)) {

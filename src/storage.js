@@ -1,10 +1,11 @@
-export {savePlants, getPlants}
+
+export {savePlantsToLs, getPlantsFromLs}
 
 
-function savePlants(plants) {
+function savePlantsToLs(plants) {
     localStorage.setItem("plants", JSON.stringify(plants));
 }
 
-function getPlants() {
+function getPlantsFromLs() {
     return JSON.parse(localStorage.getItem("plants")) || [];
 }
