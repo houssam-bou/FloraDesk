@@ -21,6 +21,8 @@ const dialogForm = document.getElementById("myDialog");
 const selectFormCategories = document.getElementById("category-select-form");
 const selectFormArossage = document.getElementById("arossage-form");
 const selectFormExposition = document.getElementById("exposition-form");
+const searchInputPlants = document.getElementById("rechercher-une-plante");
+const filterSelect = document.getElementById("filter-select");
 const date = new Date();
 const yyyy = date.getFullYear();
 const mm = String(date.getMonth() + 1)
@@ -31,7 +33,7 @@ export {
 	displayDashboard, categories, displaySelectCountry, countryContainer, temperatureId, windSpeed, precipitation
 	, conseilDarrosage, displaySelectCategories, displayInventairePlants, initialFunctions, ajouterUnePlante, dialogForm,
 	addPlantForm, displayCategoriesForm, displayArossageForm, displayExpositionForm, arossage, exposition, deletePlant,
-	plantsContainer, getPlantById
+	plantsContainer, getPlantById, categorieSelect, searchInputPlants, filterSelect, sortPlant
 };
 
 function initialFunctions() {
@@ -254,4 +256,22 @@ function deletePlant(deletedBtnId) {
 }
 function getPlantById(id) {
 	return plants.find((plant) => plant.id === id);
+}
+
+function sortPlant(searchingTri, sortedPlants) {
+	if (searchingTri === "prix-croissant") {
+		sortedPlants.sort((a, b) => a.price - b.price);
+	}
+
+	if (searchingTri === "prix-decroissant") {
+		sortedPlants.sort((a, b) => b.price - a.price);
+	}
+	if (searchingTri === "quantity") {
+		sortedPlants.sort((a, b) => a.quantity - b.quantity);
+	}
+	if (searchingTri === "name") {
+		sortedPlants.sort((a, b) => a.name.localeCompare(b.name));
+	}
+	displayInventairePlants(sortedPlants);
+
 }

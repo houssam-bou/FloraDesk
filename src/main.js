@@ -3,9 +3,9 @@ import {
     countryContainer, temperatureId, windSpeed, precipitation, conseilDarrosage, categories, initialFunctions,
     ajouterUnePlante, dialogForm, addPlantForm, displayCategoriesForm, displayInventairePlants,
     displayArossageForm, displayExpositionForm, arossage, exposition, deletePlant, plantsContainer,
-    getPlantById
+    getPlantById, categorieSelect, searchInputPlants, filterSelect, sortPlant
 } from "./script.js";
-import { createDomElement , fillPlantForm} from "./ui.js";
+import { createDomElement, fillPlantForm } from "./ui.js";
 
 
 initialFunctions();
@@ -120,3 +120,28 @@ plantsContainer.addEventListener("click", (event) => {
 
     dialogForm.showModal();
 });
+
+categorieSelect.addEventListener("change", (event) => {
+    const selectedCategory = event.target.value;
+
+    const filteredPlants = selectedCategory === "Toutes les catégories" ? plants
+        : plants.filter(plant => plant.category === selectedCategory);
+
+    displayInventairePlants(filteredPlants);
+});
+searchInputPlants.addEventListener("input", (event) => {
+    const searchingPlants = event.target.value;
+
+    const filteredPlants = plants.filter(plant =>
+        plant.name.toLowerCase().includes(searchingPlants)
+    )
+
+    displayInventairePlants(filteredPlants);
+})
+
+filterSelect.addEventListener("change", (event) => {
+    console.log(event.target);
+    const searchingTri = event.target.value;
+    let sortedPlants = [...plants];
+    sortPlant(searchingTri, sortedPlants)
+})
