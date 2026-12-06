@@ -30,7 +30,8 @@ const format = `${dd}-${mm}-${yyyy} ,Voici l’état de la pépinière aujourd�
 export {
 	displayDashboard, categories, displaySelectCountry, countryContainer, temperatureId, windSpeed, precipitation
 	, conseilDarrosage, displaySelectCategories, displayInventairePlants, initialFunctions, ajouterUnePlante, dialogForm,
-	addPlantForm, displayCategoriesForm, displayArossageForm, displayExpositionForm, arossage, exposition
+	addPlantForm, displayCategoriesForm, displayArossageForm, displayExpositionForm, arossage, exposition, deletePlant,
+	plantsContainer
 };
 
 function initialFunctions() {
@@ -240,4 +241,14 @@ function validatePlantForm(domElement) {
 	}
 
 	return true;
+}
+
+function deletePlant(deletedBtnId) {
+	const updatedPlants = plants.filter((plant) => plant.id !== deletedBtnId);
+
+	plants.splice(0, plants.length, ...updatedPlants);
+
+	savePlantsToLs(plants);
+
+	initialFunctions();
 }
