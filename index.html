@@ -20,19 +20,25 @@
 </head>
 
 <body>
-    <header>
+    <header class="site-header">
         <div class="logo-flora">
-            <i class="ph-bold ph-flower-tulip"></i>
-            <h2>FloraDesk</h2>
+            <div class="logo-mark"><i class="ph-bold ph-flower-tulip"></i></div>
+            <div class="logo-text">
+                <h2>FloraDesk</h2>
+                <span class="logo-tagline">Gestion de pépinière</span>
+            </div>
         </div>
         <div class="nav-bar">
             <nav>
-                <a href="#">Tableau de bord</a>
-                <a href="#inventory-section">Inventaire</a>
+                <a class="nav-link nav-link--active" href="#">Tableau de bord</a>
+                <a class="nav-link" href="#inventory-section">Inventaire</a>
             </nav>
         </div>
         <div id="button-ajouter">
-            <button id="ajouter-une-plante">Ajouter une plante</button>
+            <button id="ajouter-une-plante" class="btn-primary">
+                <i class="ph-bold ph-plus"></i>
+                <span>Ajouter une plante</span>
+            </button>
            
             <dialog id="myDialog">
 
@@ -89,91 +95,125 @@
     </header>
     <main>
         <div class="first-background-div">
-            <div class="div-bonjour">
-                <h1>Bonjour, équipe </h1>
-                <p id="date">01-10-2026 ,Voici l’état de la pépinière aujourd’hui</p>
+            <div class="page-hero">
+                <div class="div-bonjour">
+                    <p class="eyebrow">Tableau de bord</p>
+                    <h1>Bonjour, équipe <span class="hero-leaf">🌿</span></h1>
+                    <p id="date" class="hero-date">01-10-2026 ,Voici l’état de la pépinière aujourd’hui</p>
+                </div>
+                <div class="hero-note">
+                    <i class="ph-bold ph-plant"></i>
+                    <span>Suivez votre stock en temps réel</span>
+                </div>
             </div>
 
             <section class="section1-container">
-                <div class="section1-div">
-                    <h3>Références</h3>
-                    <div>
-                        <p id="nombre-total-de-reference">0</p>
-                        <p id="nombre-de-categorie">0</p>
+                <div class="section1-div stat-card">
+                    <div class="stat-card__top">
+                        <div class="stat-icon"><i class="ph-bold ph-leaf"></i></div>
+                        <h3>Références</h3>
                     </div>
-                    <p>références disponibles</p>
+                    <div class="stat-card__value-row">
+                        <p id="nombre-total-de-reference" class="stat-value">0</p>
+                        <p id="nombre-de-categorie" class="stat-pill">0</p>
+                    </div>
+                    <p class="stat-label">références disponibles</p>
                 </div>
-                <div class="section1-div">
-                    <h3>Quantité totale</h3>
-                    <div>
-                        <p id="quantite-total">0</p>
-                        <p id="en-stock">0 en stock</p>
+                <div class="section1-div stat-card">
+                    <div class="stat-card__top">
+                        <div class="stat-icon stat-icon--amber"><i class="ph-bold ph-package"></i></div>
+                        <h3>Quantité totale</h3>
                     </div>
-                    <p>espèces au catalogue</p>
+                    <div class="stat-card__value-row">
+                        <p id="quantite-total" class="stat-value">0</p>
+                        <p id="en-stock" class="stat-pill">0 en stock</p>
+                    </div>
+                    <p class="stat-label">espèces au catalogue</p>
                 </div>
-                <div class="section1-div">
-                    <h3>Valeur du stock</h3>
-                    <div>
-                        <p id="valeur-de-stock">00 DH</p>
-                        <p id="critiques">0 critiques</p>
+                <div class="section1-div stat-card">
+                    <div class="stat-card__top">
+                        <div class="stat-icon stat-icon--rose"><i class="ph-bold ph-coins"></i></div>
+                        <h3>Valeur du stock</h3>
                     </div>
-                    <p>à réapprovisionner</p>
+                    <div class="stat-card__value-row">
+                        <p id="valeur-de-stock" class="stat-value">00 DH</p>
+                        <p id="critiques" class="stat-pill stat-pill--alert">0 critiques</p>
+                    </div>
+                    <p class="stat-label">à réapprovisionner</p>
                 </div>
             </section>
+
             <section class="weather-section">
+                <div class="select-country weather-card">
+                    <div class="weather-card__header">
+                        <div>
+                            <p class="eyebrow">Météo locale</p>
+                            <h3 class="weather-title">Conditions du jour</h3>
+                        </div>
+                        <div class="weather-badge"><i class="ph-bold ph-cloud-sun"></i></div>
+                    </div>
 
-                <div class="select-country">
-
-                    <select id="country">
-                        <option value="select your country" selected disabled>select your country</option>
-                    </select>
-
-                    <h3 id="temperature">0°<span><i class="ph-bold ph-sun"></i></span></h3>
-
-                    <p id="wind-speed">la vitesse du vent : 0 km/h</p>
-                    <p id="precipitation">Précipitations : 0%</p>
-
+                    <div class="weather-card__body">
+                        <div class="weather-main">
+                            <select id="country">
+                                <option value="select your country" selected disabled>Choisir une ville</option>
+                            </select>
+                            <h3 id="temperature" class="temperature-display">0°<span><i class="ph-bold ph-sun"></i></span></h3>
+                        </div>
+                        <div class="weather-details">
+                            <div class="weather-detail">
+                                <i class="ph ph-wind"></i>
+                                <p id="wind-speed">la vitesse du vent : 0 km/h</p>
+                            </div>
+                            <div class="weather-detail">
+                                <i class="ph ph-cloud-rain"></i>
+                                <p id="precipitation">Précipitations : 0%</p>
+                            </div>
+                        </div>
+                    </div>
                 </div>
 
-                <div class="weather-advice">
-
-                    <i class="ph-bold ph-drop"></i>
-
-                    <p>CONSEIL D’ARROSAGE</p>
-
-                    <p id="conseil-darrosage">Risque de pluie :</p>
-
+                <div class="weather-advice advice-card">
+                    <div class="advice-icon">
+                        <i class="ph-bold ph-drop"></i>
+                    </div>
+                    <p class="advice-kicker">CONSEIL D’ARROSAGE</p>
+                    <p id="conseil-darrosage" class="advice-text">Risque de pluie :</p>
+                    <p class="advice-sub">Adaptez l’arrosage selon les précipitations du jour.</p>
                 </div>
-
             </section>
         </div>
+
         <div class="secend-background-div">
-            <section id="inventory-section">
+            <section id="inventory-section" class="inventory-panel">
+                <div class="inventory-panel__header">
+                    <div>
+                        <p class="eyebrow">Catalogue</p>
+                        <h2>Inventaire du jour</h2>
+                        <p class="inventory-sub">Gérez, recherchez et mettez à jour vos plantes.</p>
+                    </div>
+                </div>
 
-                <h2>Inventaire du jour</h2>
-
-                <div>
-
-                    <input type="search" id="rechercher-une-plante" placeholder="Rechercher une plante">
+                <div class="inventory-controls">
+                    <div class="search-wrap">
+                        <i class="ph ph-magnifying-glass"></i>
+                        <input type="search" id="rechercher-une-plante" placeholder="Rechercher une plante...">
+                    </div>
 
                     <select id="category">
                         <option value="Toutes les catégories" selected disabled>Toutes les catégories</option>
                     </select>
 
                     <select id="filter-select">
-                        <option value="Trier" selected disabled>Selctioner Tri</option>
-                        <option value="prix-decroissant">Trier : Prix décroissant</option>
-                        <option value="name">Trier : nom A - Z</option>
-                        <option value="prix-croissant">Trier : Prix croissant</option>
-                        <option value="quantity">Trier : Stock croissant</option>
+                        <option value="Trier" selected disabled>Trier par</option>
+                        <option value="prix-decroissant">Prix décroissant</option>
+                        <option value="name">Nom A - Z</option>
+                        <option value="prix-croissant">Prix croissant</option>
+                        <option value="quantity">Stock croissant</option>
                     </select>
-
                 </div>
-
             </section>
-            <div id="plant-container">
-
-            </div>
+            <div id="plant-container"></div>
         </div>
     </main>
 
@@ -185,8 +225,8 @@
 
 
         const leaves = new FallingLeaves({
-            count: 50,
-            size: [15, 35],
+            count: 35,
+            size: [15, 15],
             speed: [0.5, 2],
             wind: [-1, 1],
             opacity: 0.8,
