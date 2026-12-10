@@ -25,9 +25,9 @@ const searchInputPlants = document.getElementById("rechercher-une-plante");
 const filterSelect = document.getElementById("filter-select");
 const date = new Date();
 const yyyy = date.getFullYear();
-const mm = String(date.getMonth() + 1)
-const dd = String(date.getDate())
-const format = `${dd}-${mm}-${yyyy} ,Voici l’état de la pépinière aujourd’hui`;
+const mm = String(date.getMonth() + 1).padStart(2, "0");
+const dd = String(date.getDate()).padStart(2, "0");
+const format = `${dd}-${mm}-${yyyy} · Voici l’état de la pépinière aujourd’hui`;
 
 export {
 	displayDashboard, categories, displaySelectCountry, countryContainer, temperatureId, windSpeed, precipitation
@@ -59,9 +59,9 @@ function displayDashboard() {
 	totalReference.textContent = plants.length;
 	quantiteTotal.textContent = totalQuantiteCounter;
 	valeurDeStock.textContent = `${priceCounter} DH`;
-	critiques.textContent = `${countQuantity()} critiques`;
+	critiques.textContent = `${countQuantity()} critique${countQuantity() > 1 ? "s" : ""}`;
 	enStock.textContent = `${countStock()} en stock`;
-	nombreDeCategorie.textContent = `${categories.length} categorie`;
+	nombreDeCategorie.textContent = `${categories.length} catégorie${categories.length > 1 ? "s" : ""}`;
 }
 function countQuantity() {
 	let counter = 0;
@@ -94,7 +94,7 @@ function getCategories() {
 const categories = getCategories();
 
 function displaySelectCountry() {
-	countryContainer.innerHTML = `<option value="select your country" selected disabled>select your country</option>`;
+	countryContainer.innerHTML = `<option value="select your country" selected disabled>Choisir une ville</option>`;
 	cities.forEach(element => {
 		countryContainer.innerHTML += createCitiesOptions(element);
 	});
