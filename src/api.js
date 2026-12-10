@@ -1,6 +1,6 @@
-const plantsJsonUrl = "../data/plants.json";
-const citiesJsonUrl = "../data/cities.json";
-let openMeteoUrl = "https://api.open-meteo.com/v1/forecast";
+const plantsJsonUrl = "/data/plants.json";
+const citiesJsonUrl = "/data/cities.json";
+const openMeteoUrl = "https://api.open-meteo.com/v1/forecast";
 
 
 export { plants, cities, getWeatherData }
@@ -20,7 +20,7 @@ async function getPlantsData() {
             text: "Failed to load plants. Please try again!",
             confirmButtonText: "OK"
         });
-
+        return [];
     }
 }
 const plants = await getPlantsData();
@@ -38,6 +38,7 @@ async function getCitiesData() {
             text: "Failed to load cities. Please try again!",
             confirmButtonText: "OK"
         });
+        return [];
     }
 }
 const cities = await getCitiesData();

@@ -37,8 +37,17 @@ export {
 };
 
 function initialFunctions() {
-	const savedPlants = getPlantsFromLs();
-	plants.splice(0, plants.length, ...savedPlants);
+	const savedPlantsRaw = localStorage.getItem("plants");
+
+	if (savedPlantsRaw === null) {
+		// First load: seed localStorage from JSON data fetched from plants.json
+		savePlantsToLs(plants);
+	} else {
+		const savedPlants = getPlantsFromLs();
+		if (Array.isArray(savedPlants)) {
+			plants.splice(0, plants.length, ...savedPlants);
+		}
+	}
 
 	displayDashboard();
 	displaySelectCountry();
